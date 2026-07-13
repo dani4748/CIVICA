@@ -1,0 +1,41 @@
+@* ── Department/Details.cshtml ── *@
+@model CIVICA.Models.Department
+@{ ViewData["Title"] = Model.Name; }
+<div class="mb-4"><a href="/Department" style="color:var(--muted);text-decoration:none">← Departments</a></div>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="data-card" style="padding:24px">
+            <h5 style="color:#fff;margin-bottom:4px">@Model.Name</h5>
+            <div style="color:var(--muted);font-size:13px;margin-bottom:20px">@Model.Description</div>
+            @{ var col = Model.TransparencyScore>=80?"#22c55e":Model.TransparencyScore>=60?"#eab308":"#ef4444"; }
+            <div style="margin-bottom:16px">
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:var(--muted);font-size:13px">Transparency</span><span style="color:@col;font-family:'JetBrains Mono',monospace;font-weight:700">@Model.TransparencyScore%</span></div>
+                <div class="t-bar"><div class="t-fill" style="width:@Model.TransparencyScore%;background:@col"></div></div>
+            </div>
+            <div style="font-size:13px"><div style="color:var(--muted)">Head</div><div style="color:#fff">@Model.HeadName</div></div>
+            <div style="font-size:13px;margin-top:8px"><div style="color:var(--muted)">Email</div><div style="color:#3b82f6">@Model.Email</div></div>
+            <div style="font-size:13px;margin-top:8px"><div style="color:var(--muted)">Phone</div><div style="color:#fff">@Model.Phone</div></div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="data-card">
+            <div class="data-card-header"><div class="data-card-title">Recent Reports</div></div>
+            <table class="table table-dark mb-0">
+                <thead><tr><th>Title</th><th>Status</th><th>Priority</th><th>Days</th></tr></thead>
+                <tbody>
+                @foreach(var r in Model.Reports)
+                {
+                    <tr>
+                        <td><a href="/Report/Details/@r.Id" style="color:#fff;text-decoration:none">@r.Title</a></td>
+                        <td><span class="b-@r.Status.ToLower().Replace(" ","")">@r.Status</span></td>
+                        <td style="color:@r.PriorityColor;font-size:12px;font-family:'JetBrains Mono',monospace">@r.PriorityLabel</td>
+                        <td style="color:var(--muted);font-size:12px;font-family:'JetBrains Mono',monospace">@r.DaysOpen d</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@* ── Department/Create.cshtml ── *@

@@ -1,0 +1,36 @@
+@* ── Worker/Edit.cshtml ── *@
+@model CIVICA.Models.Worker
+@{ ViewData["Title"] = "Edit Worker"; }
+<div class="mb-4"><a href="/Worker" style="color:var(--muted);text-decoration:none">← Back</a></div>
+<div class="row justify-content-center"><div class="col-lg-7"><div class="form-card">
+<h5 style="color:#fff;margin-bottom:24px">✏️ Edit Worker</h5>
+<form asp-action="Edit" method="post">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden"/>
+    <div class="row g-3">
+        <div class="col-md-6"><label asp-for="FullName" class="form-label">Full Name</label><input asp-for="FullName" class="form-control"/></div>
+        <div class="col-md-6"><label asp-for="EmployeeId" class="form-label">Employee ID</label><input asp-for="EmployeeId" class="form-control"/></div>
+        <div class="col-md-6"><label asp-for="Role" class="form-label">Role</label><input asp-for="Role" class="form-control"/></div>
+        <div class="col-md-6"><label asp-for="DepartmentId" class="form-label">Department</label>
+            <select asp-for="DepartmentId" class="form-select">
+                @foreach(var d in (ViewBag.Departments as List<CIVICA.Models.Department> ?? new()))
+                { <option value="@d.Id" selected="@(Model.DepartmentId==d.Id)">@d.Name</option> }
+            </select>
+        </div>
+        <div class="col-md-6"><label asp-for="Phone" class="form-label">Phone</label><input asp-for="Phone" class="form-control"/></div>
+        <div class="col-md-6"><label asp-for="Email" class="form-label">Email</label><input asp-for="Email" class="form-control"/></div>
+        <div class="col-md-6"><label asp-for="Skills" class="form-label">Skills</label><input asp-for="Skills" class="form-control"/></div>
+        <div class="col-md-6">
+            <label class="form-label">Availability</label>
+            <div style="display:flex;align-items:center;gap:10px;padding:9px 13px;background:var(--bg);border:1px solid var(--border);border-radius:8px">
+                <input asp-for="IsAvailable" type="checkbox" style="width:16px;height:16px"/>
+                <span style="font-size:14px;color:var(--text)">Available for assignment</span>
+            </div>
+        </div>
+    </div>
+    <div class="mt-4 d-flex gap-3">
+        <button type="submit" class="btn btn-primary px-4">Save Changes</button>
+        <a href="/Worker" class="btn btn-outline-secondary px-4">Cancel</a>
+    </div>
+</form>
+</div></div></div>

@@ -1,0 +1,14 @@
+@* ── Department/Delete.cshtml ── *@
+@model CIVICA.Models.Department
+@{ ViewData["Title"] = "Delete Department"; }
+<div class="mb-4"><a href="/Department" style="color:var(--muted);text-decoration:none">← Back</a></div>
+<div class="row justify-content-center"><div class="col-lg-5"><div class="form-card" style="border-color:rgba(239,68,68,.4);text-align:center">
+    <div style="font-size:48px;margin-bottom:12px">🗑️</div>
+    <h5 style="color:#ef4444">Delete Department?</h5>
+    <p style="color:var(--muted);margin:10px 0 20px">Delete <strong style="color:#fff">@Model.Name</strong>?</p>
+    <form asp-action="Delete" method="post" class="d-flex gap-3 justify-content-center">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger px-4">Yes, Delete</button>
+        <a href="/Department" class="btn btn-outline-secondary px-4">Cancel</a>
+    </form>
+</div></div></div>

@@ -1,0 +1,16 @@
+@* ── Report/Delete.cshtml ── *@
+@model CIVICA.Models.CivicReport
+@{ ViewData["Title"] = "Delete Report"; }
+<div class="mb-4"><a href="/Report" style="color:var(--muted);text-decoration:none">← Back</a></div>
+<div class="row justify-content-center"><div class="col-lg-5">
+<div class="form-card" style="border-color:rgba(239,68,68,.4);text-align:center">
+    <div style="font-size:48px;margin-bottom:12px">🗑️</div>
+    <h5 style="color:#ef4444">Delete Report #@Model.Id?</h5>
+    <p style="color:var(--muted);margin:10px 0 20px">This will permanently delete <strong style="color:#fff">"@Model.Title"</strong></p>
+    <form asp-action="Delete" method="post" class="d-flex gap-3 justify-content-center">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger px-4">Yes, Delete</button>
+        <a href="/Report" class="btn btn-outline-secondary px-4">Cancel</a>
+    </form>
+</div>
+</div></div>

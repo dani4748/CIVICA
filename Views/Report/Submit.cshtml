@@ -1,0 +1,83 @@
+@* ── Report/Submit.cshtml ── *@
+@model CIVICA.Models.CivicReport
+@{ ViewData["Title"] = "Submit a Report"; }
+
+<div class="mb-4"><a href="/" style="color:var(--muted);text-decoration:none">← Back to Dashboard</a></div>
+
+<div style="max-width:720px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:28px">
+        <div style="font-size:48px;margin-bottom:10px">📝</div>
+        <h4 style="color:#fff">Report a City Issue</h4>
+        <p style="color:var(--muted)">Your report will be automatically assigned to the right department and tracked until resolved.</p>
+    </div>
+
+    <div class="form-card">
+        <form asp-action="Submit" method="post">
+            @Html.AntiForgeryToken()
+            <div class="row g-3">
+                <div class="col-12">
+                    <label asp-for="Title" class="form-label">Issue Title *</label>
+                    <input asp-for="Title" class="form-control" placeholder="e.g. Large pothole on Main Street near bus stop"/>
+                    <span asp-validation-for="Title" class="text-danger" style="font-size:12px"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Category" class="form-label">Category *</label>
+                    <select asp-for="Category" class="form-select">
+                        <option value="">-- Select Category --</option>
+                        <option value="Pothole">🕳️ Pothole / Road Damage</option>
+                        <option value="Streetlight">💡 Streetlight / Electricity</option>
+                        <option value="Garbage">🗑️ Garbage / Waste</option>
+                        <option value="Water">💧 Water / Sewerage</option>
+                        <option value="Noise">🔊 Noise Pollution</option>
+                        <option value="Other">📌 Other</option>
+                    </select>
+                    <span asp-validation-for="Category" class="text-danger" style="font-size:12px"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Priority" class="form-label">Priority Level</label>
+                    <select asp-for="Priority" class="form-select">
+                        <option value="1">🔴 Critical — Immediate danger</option>
+                        <option value="2" selected>🟠 High — Needs urgent fix</option>
+                        <option value="3">🔵 Medium — Important but not urgent</option>
+                        <option value="4">⚪ Low — Minor issue</option>
+                    </select>
+                </div>
+                <div class="col-md-8">
+                    <label asp-for="Location" class="form-label">Full Location *</label>
+                    <input asp-for="Location" class="form-control" placeholder="e.g. Street 5, G-9/1, Islamabad"/>
+                    <span asp-validation-for="Location" class="text-danger" style="font-size:12px"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Area" class="form-label">Area / Sector</label>
+                    <input asp-for="Area" class="form-control" placeholder="e.g. F-7, G-9"/>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label">Detailed Description *</label>
+                    <textarea asp-for="Description" class="form-control" rows="4" placeholder="Describe the issue in detail — how long has it been there, who is affected, any dangers..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger" style="font-size:12px"></span>
+                </div>
+                <div style="border-top:1px solid var(--border);padding-top:20px;margin-top:8px">
+                    <h6 style="color:#fff;margin-bottom:14px">Your Contact Info</h6>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="CitizenName" class="form-label">Your Name *</label>
+                    <input asp-for="CitizenName" class="form-control" placeholder="Full name"/>
+                    <span asp-validation-for="CitizenName" class="text-danger" style="font-size:12px"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="CitizenEmail" class="form-label">Email *</label>
+                    <input asp-for="CitizenEmail" class="form-control" placeholder="your@email.com"/>
+                    <span asp-validation-for="CitizenEmail" class="text-danger" style="font-size:12px"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="CitizenPhone" class="form-label">Phone (optional)</label>
+                    <input asp-for="CitizenPhone" class="form-control" placeholder="0311-1234567"/>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-3">
+                <button type="submit" class="btn-citizen">🚀 Submit Report</button>
+                <a href="/" style="border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:10px 20px;text-decoration:none;font-size:14px">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

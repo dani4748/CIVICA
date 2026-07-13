@@ -1,0 +1,136 @@
+@{
+    ViewData["Title"] = "City Dashboard";
+    var alerts = ViewBag.GovAlerts as List<CIVICA.Services.GovAlert> ?? new();
+    var topReports = ViewBag.TopReports as List<CIVICA.Models.CivicReport> ?? new();
+    var depts = ViewBag.Departments as List<CIVICA.Models.Department> ?? new();
+}
+
+<!-- Hero Banner -->
+<div style="background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(29,78,216,.08));border:1px solid rgba(59,130,246,.2);border-radius:14px;padding:24px 28px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:center">
+    <div>
+        <h4 style="color:#fff;margin:0;font-size:20px">🏙️ Welcome to CIVICA</h4>
+        <p style="color:var(--muted);margin:6px 0 0;font-size:14px">Smart Citizens Government Portal — Report issues, track progress, hold government accountable.</p>
+    </div>
+    <a href="/Report/Submit" class="btn-citizen">📝 Report an Issue</a>
+</div>
+
+<!-- Stats -->
+<div class="stat-grid">
+    <div class="stat-card">
+        <div class="stat-icon">📋</div>
+        <div class="stat-label">Total Reports</div>
+        <div class="stat-value">@ViewBag.TotalReports</div>
+    </div>
+    <div class="stat-card" style="border-color:rgba(34,197,94,.3)">
+        <div class="stat-icon">✅</div>
+        <div class="stat-label">Resolved</div>
+        <div class="stat-value" style="color:#22c55e">@ViewBag.Resolved</div>
+    </div>
+    <div class="stat-card" style="border-color:rgba(249,115,22,.3)">
+        <div class="stat-icon">🔧</div>
+        <div class="stat-label">In Progress</div>
+        <div class="stat-value" style="color:#f97316">@ViewBag.InProgress</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-label">Pending</div>
+        <div class="stat-value">@ViewBag.Pending</div>
+    </div>
+    <div class="stat-card" style="border-color:rgba(239,68,68,.3)">
+        <div class="stat-icon">🚨</div>
+        <div class="stat-label">Critical</div>
+        <div class="stat-value" style="color:#ef4444">@ViewBag.Critical</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">👍</div>
+        <div class="stat-label">Citizen Votes</div>
+        <div class="stat-value" style="color:#3b82f6">@ViewBag.TotalVotes</div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Top Voted Reports -->
+    <div class="col-lg-7">
+        <div class="data-card">
+            <div class="data-card-header">
+                <div class="data-card-title">🔥 Most Urgent Reports (by votes)</div>
+                <a href="/Report" class="btn-sm-outline">View All</a>
+            </div>
+            <table class="table table-dark mb-0">
+                <thead><tr><th>Issue</th><th>Category</th><th>Priority</th><th>Votes</th><th>Status</th></tr></thead>
+                <tbody>
+                @foreach (var r in topReports)
+                {
+                    <tr>
+                        <td>
+                            <a href="/Report/Details/@r.Id" style="color:#fff;text-decoration:none;font-weight:500">@r.Title</a>
+                            <br/><small style="color:var(--muted)">📍 @r.Location</small>
+                        </td>
+                        <td><span style="font-size:12px">@r.Category</span></td>
+                        <td>
+                            @if (r.Priority == 1)      { <span class="p-critical">🔴 Critical</span> }
+                            else if (r.Priority == 2)  { <span class="p-high">🟠 High</span> }
+                            else if (r.Priority == 3)  { <span class="p-medium">🔵 Medium</span> }
+                            else                       { <span class="p-low">⚪ Low</span> }
+                        </td>
+                        <td><span style="color:#3b82f6;font-family:'JetBrains Mono',monospace;font-weight:600">👍 @r.Votes</span></td>
+                        <td>
+                            @switch (r.Status)
+                            {
+                                case "Submitted":   { <span class="b-submitted">Submitted</span> break; }
+                                case "UnderReview": { <span class="b-review">Under Review</span> break; }
+                                case "Assigned":    { <span class="b-assigned">Assigned</span> break; }
+                                case "InProgress":  { <span class="b-inprogress">In Progress</span> break; }
+                                case "Resolved":    { <span class="b-resolved">Resolved</span> break; }
+                                default:            { <span class="b-rejected">Rejected</span> break; }
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Right column -->
+    <div class="col-lg-5">
+        <!-- Department Transparency -->
+        <div class="data-card mb-4">
+            <div class="data-card-header">
+                <div class="data-card-title">🏛️ Department Transparency Scores</div>
+            </div>
+            <div style="padding:16px">
+                @foreach (var d in depts)
+                {
+                    var col = d.TransparencyScore >= 80 ? "#22c55e" : d.TransparencyScore >= 60 ? "#eab308" : "#ef4444";
+                    <div style="margin-bottom:14px">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+                            <span style="font-size:13px;color:#fff">@d.Name</span>
+                            <span style="font-size:12px;font-family:'JetBrains Mono',monospace;color:@col">@d.TransparencyScore%</span>
+                        </div>
+                        <div class="t-bar"><div class="t-fill" style="width:@d.TransparencyScore%;background:@col"></div></div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Live Govt Alerts (Week 14 - API) -->
+        <div class="data-card">
+            <div class="data-card-header">
+                <div class="data-card-title">📡 Government Notices <span style="background:rgba(59,130,246,.2);color:#3b82f6;border-radius:4px;padding:1px 7px;font-size:10px;font-family:'JetBrains Mono',monospace;margin-left:8px">LIVE API</span></div>
+            </div>
+            <div style="padding:12px">
+                @foreach (var a in alerts)
+                {
+                    <div style="padding:10px;border-bottom:1px solid var(--border)">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+                            <span style="width:7px;height:7px;border-radius:50%;background:@(a.IsActive ? "#22c55e" : "#64748b");display:inline-block"></span>
+                            <span style="font-size:13px;font-weight:500;color:#fff">@a.Title</span>
+                        </div>
+                        <div style="font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-left:15px">@a.IssuedAt.ToString("HH:mm") · @a.Source</div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

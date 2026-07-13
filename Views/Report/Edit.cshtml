@@ -1,0 +1,73 @@
+@* ── Report/Edit.cshtml ── *@
+@model CIVICA.Models.CivicReport
+@{ ViewData["Title"] = "Update Report"; }
+
+<div class="mb-4"><a href="/Report" style="color:var(--muted);text-decoration:none">← Back to Reports</a></div>
+<div class="row justify-content-center"><div class="col-lg-9">
+<div class="form-card">
+    <h5 style="color:#fff;margin-bottom:6px">✏️ Update Report #@Model.Id</h5>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:24px">@Model.Title</p>
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input asp-for="Id" type="hidden"/>
+        <input asp-for="CitizenName" type="hidden"/>
+        <input asp-for="CitizenEmail" type="hidden"/>
+        <input asp-for="CitizenPhone" type="hidden"/>
+        <input asp-for="Title" type="hidden"/>
+        <input asp-for="Description" type="hidden"/>
+        <input asp-for="Category" type="hidden"/>
+        <input asp-for="Location" type="hidden"/>
+        <input asp-for="Area" type="hidden"/>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label asp-for="Status" class="form-label">Status *</label>
+                <select asp-for="Status" class="form-select">
+                    <option value="Submitted">Submitted</option>
+                    <option value="UnderReview">Under Review</option>
+                    <option value="Assigned">Assigned</option>
+                    <option value="InProgress">In Progress</option>
+                    <option value="Resolved">✅ Resolved</option>
+                    <option value="Rejected">❌ Rejected</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Priority" class="form-label">Priority</label>
+                <select asp-for="Priority" class="form-select">
+                    <option value="1">🔴 Critical</option>
+                    <option value="2">🟠 High</option>
+                    <option value="3">🔵 Medium</option>
+                    <option value="4">⚪ Low</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="DepartmentId" class="form-label">Department</label>
+                <select asp-for="DepartmentId" class="form-select">
+                    <option value="">-- Select --</option>
+                    @foreach (var d in (ViewBag.Departments as List<CIVICA.Models.Department> ?? new()))
+                    { <option value="@d.Id" selected="@(Model.DepartmentId==d.Id)">@d.Name</option> }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="WorkerId" class="form-label">Assign Worker</label>
+                <select asp-for="WorkerId" class="form-select">
+                    <option value="">-- No Worker --</option>
+                    @foreach (var w in (ViewBag.Workers as List<CIVICA.Models.Worker> ?? new()))
+                    { <option value="@w.Id" selected="@(Model.WorkerId==w.Id)">@w.FullName (@w.Department?.Name) @(w.IsAvailable?"✅":"🔴")</option> }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ResolutionNote" class="form-label">Resolution Note</label>
+                <input asp-for="ResolutionNote" class="form-control" placeholder="What was done to fix this?"/>
+            </div>
+            <div class="col-12">
+                <label asp-for="RejectionReason" class="form-label">Rejection Reason (if rejected)</label>
+                <input asp-for="RejectionReason" class="form-control" placeholder="Why is this report being rejected?"/>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-3">
+            <button type="submit" class="btn btn-primary px-4">Save Changes</button>
+            <a href="/Report" class="btn btn-outline-secondary px-4">Cancel</a>
+        </div>
+    </form>
+</div>
+</div></div>

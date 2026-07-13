@@ -1,0 +1,96 @@
+@* ── Report/Index.cshtml ── *@
+@model IEnumerable<CIVICA.Models.CivicReport>
+@{ ViewData["Title"] = "All Reports"; }
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h5 style="color:#fff;margin:0">Civic Reports</h5>
+        <small style="color:var(--muted)">@Model.Count() reports found</small>
+    </div>
+    <a href="/Report/Submit" class="btn-citizen" style="padding:9px 20px;font-size:13px">+ Submit Report</a>
+</div>
+
+<!-- Filters -->
+<div class="form-card mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label">Status</label>
+            <select name="status" class="form-select">
+                <option value="">All Statuses</option>
+                @foreach (var s in (ViewBag.Statuses as string[] ?? Array.Empty<string>()))
+                { <option value="@s" selected="@(ViewBag.Status==s)">@s</option> }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Category</label>
+            <select name="category" class="form-select">
+                <option value="">All Categories</option>
+                @foreach (var c in (ViewBag.Categories as string[] ?? Array.Empty<string>()))
+                { <option value="@c" selected="@(ViewBag.Category==c)">@c</option> }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Priority</label>
+            <select name="priority" class="form-select">
+                <option value="">All</option>
+                <option value="1" selected="@(ViewBag.Priority=="1")">🔴 Critical</option>
+                <option value="2" selected="@(ViewBag.Priority=="2")">🟠 High</option>
+                <option value="3" selected="@(ViewBag.Priority=="3")">🔵 Medium</option>
+                <option value="4" selected="@(ViewBag.Priority=="4")">⚪ Low</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Area</label>
+            <input name="area" value="@ViewBag.Area" class="form-control" placeholder="e.g. F-7"/>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Filter</button>
+        </div>
+    </form>
+</div>
+
+<div class="data-card">
+    <table class="table table-dark mb-0">
+        <thead>
+            <tr><th>#</th><th>Title</th><th>Category</th><th>Location</th><th>Priority</th><th>Votes</th><th>Status</th><th>Days</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td style="font-family:'JetBrains Mono',monospace;color:var(--muted)">#@r.Id</td>
+                <td>
+                    <strong style="color:#fff">@r.Title</strong><br/>
+                    <small style="color:var(--muted)">by @r.CitizenName</small>
+                </td>
+                <td>@r.Category</td>
+                <td style="font-size:12px">📍 @r.Area</td>
+                <td>
+                    @if (r.Priority==1)     { <span class="p-critical">🔴 Critical</span> }
+                    else if (r.Priority==2) { <span class="p-high">🟠 High</span> }
+                    else if (r.Priority==3) { <span class="p-medium">🔵 Medium</span> }
+                    else                   { <span class="p-low">⚪ Low</span> }
+                </td>
+                <td style="color:#3b82f6;font-family:'JetBrains Mono',monospace">👍 @r.Votes</td>
+                <td>
+                    @switch(r.Status)
+                    {
+                        case "Submitted":   { <span class="b-submitted">Submitted</span>   break; }
+                        case "UnderReview": { <span class="b-review">Under Review</span>   break; }
+                        case "Assigned":    { <span class="b-assigned">Assigned</span>     break; }
+                        case "InProgress":  { <span class="b-inprogress">In Progress</span> break; }
+                        case "Resolved":    { <span class="b-resolved">Resolved</span>     break; }
+                        default:            { <span class="b-rejected">Rejected</span>     break; }
+                    }
+                </td>
+                <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)">@r.DaysOpen d</td>
+                <td>
+                    <a href="/Report/Details/@r.Id" class="btn-sm-outline me-1">View</a>
+                    <a href="/Report/Edit/@r.Id"    class="btn-sm-outline me-1">Edit</a>
+                    <a href="/Report/Delete/@r.Id"  class="btn-sm-outline" style="border-color:#ef4444;color:#ef4444">Del</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

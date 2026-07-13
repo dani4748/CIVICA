@@ -1,0 +1,28 @@
+@* ── Worker/Index.cshtml ── *@
+@model IEnumerable<CIVICA.Models.Worker>
+@{ ViewData["Title"] = "Field Workers"; }
+<div class="d-flex justify-content-between mb-4">
+    <div><h5 style="color:#fff;margin:0">Field Workers</h5><small style="color:var(--muted)">@Model.Count(w=>w.IsAvailable) available · @Model.Count(w=>!w.IsAvailable) busy</small></div>
+    <a href="/Worker/Create" class="btn-sm-outline">+ Add Worker</a>
+</div>
+<div class="data-card">
+    <table class="table table-dark mb-0">
+        <thead><tr><th>Worker</th><th>Role</th><th>Department</th><th>Jobs Done</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+        @foreach (var w in Model)
+        {
+            <tr>
+                <td><strong style="color:#fff">@w.FullName</strong><br/><small style="color:var(--muted);font-family:'JetBrains Mono',monospace">@w.EmployeeId</small></td>
+                <td style="font-size:13px">@w.Role</td>
+                <td style="font-size:13px">@w.Department?.Name</td>
+                <td style="font-family:'JetBrains Mono',monospace;color:#3b82f6">@w.CompletedJobs</td>
+                <td>@if(w.IsAvailable){<span class="b-resolved">✅ Available</span>}else{<span class="b-inprogress">🔴 On Job</span>}</td>
+                <td>
+                    <a href="/Worker/Edit/@w.Id" class="btn-sm-outline me-1">Edit</a>
+                    <a href="/Worker/Delete/@w.Id" class="btn-sm-outline" style="border-color:#ef4444;color:#ef4444">Del</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
